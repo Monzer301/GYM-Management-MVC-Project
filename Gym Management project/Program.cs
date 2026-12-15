@@ -1,3 +1,8 @@
+using Gym_Management_project.Context;
+using Gym_Management_project.Repositories.Classes;
+using Gym_Management_project.Repositories.Interfaces;
+using Microsoft.EntityFrameworkCore;
+
 namespace Gym_Management_project
 {
     public class Program
@@ -8,7 +13,13 @@ namespace Gym_Management_project
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
-
+            builder.Services.AddDbContext<AppDbContect>(options =>
+            {
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
+                //options.UseSqlServer(builder.Configuration.GetSection("ConnectionString")["DefaultConnection"]);
+            });
+            builder.Services.AddScoped<IPlanRepo, PlanRepo>();
+            builder.Services.AddScoped<IMembershipRepo, MembershipRepo>();
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
@@ -27,7 +38,7 @@ namespace Gym_Management_project
             app.MapStaticAssets(); //default route From wwwroot ~
             app.MapControllerRoute(
                 name: "default",
-                pattern: "{controller=Plan}/{action=Index}/{id?}")
+                pattern: "{controller=Home}/{action=Index}/{id?}")
                 .WithStaticAssets();
 
             app.Run();
