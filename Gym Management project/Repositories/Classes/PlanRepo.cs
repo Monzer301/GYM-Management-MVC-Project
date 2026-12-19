@@ -17,7 +17,22 @@ namespace Gym_Management_project.Repositories.Classes
 
         public async Task<Plan?> GetPlanByIdAsync(int id, CancellationToken ct = default)
         {
-           return await _dbContext.Plans.FindAsync([id], ct);
+           return await _dbContext.Plans.FindAsync([id],cancellationToken : ct);
+        }
+
+        public async Task<int> updateAsync(CancellationToken ct = default)
+        {
+            //_dbContext.Plans.Update(plan);   // we are update in connecting senario
+            try
+            {
+              return await _dbContext.SaveChangesAsync();
+
+            }
+            catch (DbUpdateException ex)
+            {
+                Console.WriteLine(ex);
+                return 0;
+            }
         }
     }
 }

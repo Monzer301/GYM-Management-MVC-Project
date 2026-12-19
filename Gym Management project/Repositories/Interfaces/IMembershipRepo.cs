@@ -5,6 +5,6 @@ namespace Gym_Management_project.Repositories.Interfaces
 {
     public interface IMembershipRepo
     {
-        Task<bool> AnyAsync(Expression<Func<MemberShip,bool>> Condition, CancellationToken ct);
+        Task<bool> AnyAsync(Expression<Func<MemberShip,bool>> predicate, CancellationToken ct = default);
     }
 }

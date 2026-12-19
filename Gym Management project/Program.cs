@@ -1,6 +1,9 @@
 using Gym_Management_project.Context;
 using Gym_Management_project.Repositories.Classes;
 using Gym_Management_project.Repositories.Interfaces;
+using Gym_Management_project.Services.Classes;
+using Gym_Management_project.Services.Interfaces;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace Gym_Management_project
@@ -12,14 +15,26 @@ namespace Gym_Management_project
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
-            builder.Services.AddControllersWithViews();
+
             builder.Services.AddDbContext<AppDbContect>(options =>
             {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
                 //options.UseSqlServer(builder.Configuration.GetSection("ConnectionString")["DefaultConnection"]);
             });
+            builder.Services.AddControllersWithViews(O =>
+            {
+                O.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
+            });
+
+            #region Repositories
             builder.Services.AddScoped<IPlanRepo, PlanRepo>();
             builder.Services.AddScoped<IMembershipRepo, MembershipRepo>();
+            builder.Services.AddScoped<IMemberRepo, MemberRepo>();
+            #endregion
+            #region Servicies
+            builder.Services.AddScoped<IMemberService, MemberServics>();
+            builder.Services.AddScoped<IPlanService, PlanService>();
+            #endregion
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.

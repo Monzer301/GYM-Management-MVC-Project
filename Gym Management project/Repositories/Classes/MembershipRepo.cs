@@ -14,9 +14,9 @@ namespace Gym_Management_project.Repositories.Classes
             _dbContext = dbContext;
         }
 
-        public async Task<bool> AnyAsync(Expression<Func<MemberShip, bool>> Condition, CancellationToken ct)
+        public async Task<bool> AnyAsync(Expression<Func<MemberShip, bool>> predicate, CancellationToken ct = default)
         {
-            return await _dbContext.MemberShip.AnyAsync(Condition, ct);
+            return await _dbContext.MemberShip.AnyAsync(predicate, ct);
         }
     }
 }
