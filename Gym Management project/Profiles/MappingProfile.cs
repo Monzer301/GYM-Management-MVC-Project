@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using Gym_Management_project.Entities;
+using Gym_Management_project.Entities.Enums;
 using Gym_Management_project.ViewModels.MemberViewModels;
 using Gym_Management_project.ViewModels.PlanViewModels;
 using Gym_Management_project.ViewModels.TrainerViewModel;
@@ -25,12 +26,18 @@ namespace Gym_Management_project.Profiles
 
         private void MapTrainer()
         {
-            CreateMap<Trainer, TrainerViewModel>();
+            CreateMap<Trainer, TrainerViewModel>()
+                .ForMember(dest => dest.Address,
+                opt => opt.MapFrom(src => $"{src.Address.BuildingNumber} - {src.Address.Street} - {src.Address.City}"))
+                .ForMember(dest => dest.Specialties,
+                opt => opt.MapFrom(src => src.Specialties == Specialties.GeneralFitness ? "General Fitness" : src.Specialties.ToString()));
             CreateMap<Trainer, TrainerDetailsViewModel>()
+                .ForMember(dest => dest.Specialties,
+                opt => opt.MapFrom(src => src.Specialties == Specialties.GeneralFitness ? "General Fitness" : src.Specialties.ToString()))
                 .ForMember(dest => dest.Address,
                 opt => opt.MapFrom(src => $"{src.Address.BuildingNumber} - {src.Address.Street} - {src.Address.City}"))
                 .ForMember(dest => dest.DateOfBirth, opt => opt.MapFrom(src => src.DateOfBirth.ToShortDateString()))
-                .ForMember(dest => dest.HireDate, opt => opt.MapFrom(src => src.HireDate.ToShortDateString()));
+                .ForMember(dest => dest.HireDate, opt => opt.MapFrom(src => src.HireDate.ToString("d MMM yyyy")));
             CreateMap<CreateTrainerViewModel, Trainer>()
                 .ForMember(dest => dest.Address, opt => opt.MapFrom(src => new Address()
                 {
