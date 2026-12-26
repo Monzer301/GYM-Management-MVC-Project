@@ -1,0 +1,15 @@
+﻿using Gym_Management_project.ViewModels.TrainerViewModel;
+using Gym_Management_project.ViewModels.TrainerViewModels;
+
+namespace Gym_Management_project.Services.Interfaces
+{
+    public interface ITrainerService
+    {
+        Task<IEnumerable<TrainerViewModel>> GetAllTrainersAsync(CancellationToken ct = default);
+        Task<TrainerDetailsViewModel?> GetTrainerDetailsAsync(int id, CancellationToken ct = default);
+        Task<bool> CreateTrainerAsync(CreateTrainerViewModel model, CancellationToken ct = default);
+        Task<UpdateTrainerViewModel?> GetTrainerToUpdateAsync(int id, CancellationToken ct = default);
+        Task<bool> UpdateTrainerAsync(int id, UpdateTrainerViewModel model, CancellationToken ct = default);
+        Task<bool> RemoveTrainerAsync(int id, CancellationToken ct = default);
+    }
+}

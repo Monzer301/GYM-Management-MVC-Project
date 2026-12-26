@@ -31,10 +31,12 @@ namespace Gym_Management_project
             builder.Services.AddScoped<IPlanRepo, PlanRepo>();
             builder.Services.AddScoped<IMembershipRepo, MembershipRepo>();
             builder.Services.AddScoped<IMemberRepo, MemberRepo>();
+            builder.Services.AddScoped<ITrainerRepo, TrainerRepo>();
             #endregion
             #region Servicies
             builder.Services.AddScoped<IMemberService, MemberServics>();
             builder.Services.AddScoped<IPlanService, PlanService>();
+            builder.Services.AddScoped<ITrainerService, TrainerService>();
             #endregion
             builder.Services.AddAutoMapper(config =>
             {
